@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L36 • Regras Oficiais</title>
+  <meta name="description" content="Regras oficiais da cidade L36 (GTA RP). Leia com atenção antes de jogar.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root{
+      --bg:#0b0d10; --panel:#0f1318; --panel-2:#161b24;
+      --text:#e6e9ee; --muted:#a9b4c5;
+      --accent:#8b5cf6;   /* Roxo principal */
+      --accent-2:#a855f7; /* Lilás secundário */
+      --danger:#ef4444; --warn:#f59e0b; --ok:#22c55e;
+      --line:#1b212b; --shadow:0 10px 30px rgba(0,0,0,.25); --r:16px;
+    }
+    :root[data-theme="light"]{
+      --bg:#f6f9fc; --panel:#ffffff; --panel-2:#f3f0fb;
+      --text:#0f1720; --muted:#5b6b80;
+      --accent:#7c3aed; --accent-2:#a855f7;
+      --line:#e6eaf0; --shadow:0 10px 26px rgba(2,8,23,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,Segoe UI,Roboto,Arial}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    header.site{position:sticky;top:0;z-index:5;background:linear-gradient(0deg,transparent,var(--bg) 60%);border-bottom:1px solid var(--line);padding:14px 20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:12px;background:conic-gradient(from 120deg,var(--accent),var(--accent-2));box-shadow:var(--shadow)}
+    .title-wrap{display:flex;flex-direction:column}
+    .title{font-weight:800;letter-spacing:.2px}
+    .subtitle{font-size:13px;color:var(--muted)}
+
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .btn{border:1px solid var(--line);background:var(--panel-2);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff}
+
+    .layout{max-width:1200px;margin:0 auto;padding:20px;display:grid;gap:24px;grid-template-columns:260px 1fr}
+
+    aside{position:sticky;top:76px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+    aside h3{margin:0 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    .toc{list-style:none;margin:0;padding:0}
+    .toc a{display:block;padding:8px 10px;border-radius:10px;color:var(--text);border:1px solid transparent}
+    .toc a:hover{background:var(--panel-2);border-color:var(--line)}
+    .toc a.active{background:var(--panel-2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+    main{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+    .hero{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+    .hero h1{margin:0;font-size:clamp(22px,3.6vw,34px)}
+    .meta{font-size:13px;color:var(--muted)}
+    .search{display:flex;gap:8px;margin:12px 0 18px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px}
+    .search input{flex:1;border:0;background:transparent;color:var(--text);outline:none;padding:10px;font-size:15px}
+
+    details.block{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:12px 14px}
+    details.block[open]{border-color:var(--accent)}
+    summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:800;list-style:none}
+    summary::-webkit-details-marker{display:none}
+    .badge{font-size:12px;font-weight:800;padding:3px 8px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+    ul.rules{margin:8px 0 0;padding-left:18px}
+    ul.rules li{margin:6px 0}
+    .ex{opacity:.95}
+    .obs{opacity:.95}
+    .callout{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(180deg,rgba(139,92,246,.12),transparent 85%);border:1px dashed var(--line);padding:10px 12px;border-radius:12px;margin:12px 0}
+    .callout.danger{background:linear-gradient(180deg,rgba(239,68,68,.08),transparent 85%)}
+    mark{background:transparent;box-shadow:inset 0 -6px 0 rgba(168,85,247,.25)}
+
+    .footer{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+    @media (max-width:980px){
+      .layout{grid-template-columns:1fr}
+      aside{position:static;order:2}
+      main{order:1}
+    }
+  </style>
+</head>
+<body>
+  <script>
+    const saved=localStorage.getItem('theme');
+    const prefersLight=window.matchMedia('(prefers-color-scheme: light)').matches;
+    document.documentElement.dataset.theme=saved ?? (prefersLight?'light':'dark');
+  </script>
+
+  <header class="site">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title-wrap">
+          <div class="title">L36 • Regras Oficiais</div>
+          <div class="subtitle">Guia do Roleplay – leia antes de jogar</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="themeBtn">🌗 Tema</button>
+        <button class="btn" id="expandBtn">▾ Acordeões</button>
+        <button class="btn" id="printBtn">🖶 PDF</button>
+        <a class="btn primary" href="#aceite">✔ Li e Aceito</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h3>Índice</h3>
+      <ul class="toc" id="toc">
+        <li><a href="#idade">Idade Mínima</a></li>
+        <li><a href="#personagem">Regras de Personagem</a></li>
+        <li><a href="#metagaming">Metagaming</a></li>
+        <li><a href="#ghost">Ghost</a></li>
+        <li><a href="#rdm">RDM</a></li>
+        <li><a href="#vdm">VDM</a></li>
+        <li><a href="#combatlog">Combat Logging</a></li>
+        <li><a href="#powerrp">Power-RP</a></li>
+        <li><a href="#powergaming">Power Gaming</a></li>
+        <li><a href="#amorvida">Amor à Vida</a></li>
+        <li><a href="#antirp">Anti-RP</a></li>
+        <li><a href="#flaming">Flaming</a></li>
+        <li><a href="#copbait">Cop Bait</a></li>
+        <li><a href="#darkrp">Dark-RP</a></li>
+        <li><a href="#trashrp">Trash-RP</a></li>
+        <li><a href="#pdpersonagem">PD de Personagem</a></li>
+        <li><a href="#aceite">Aceite</a></li>
+      </ul>
+    </aside>
+
+    <main id="content">
+      <div class="hero">
+        <h1>📖 Regras do Roleplay</h1>
+        <div class="meta">Última atualização: <span id="lastUpdate">—</span></div>
+      </div>
+
+      <div class="search">
+        <input id="searchBox" type="search" placeholder="Busque por palavra-chave (ex.: RDM, sequestro, OOC, Pix)..." aria-label="Buscar regras">
+        <button class="btn" id="clearSearch">✖</button>
+      </div>
+
+      <!-- Idade Mínima -->
+      <section id="idade">
+        <details class="block" open>
+          <summary>🎂 Idade Mínima <span class="badge">16+</span></summary>
+          <ul class="rules">
+            <li>Idade mínima para fazer parte da cidade: <strong>16 anos</strong>.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Regras de Personagem -->
+      <section id="personagem">
+        <details class="block">
+          <summary>🧍 Regras de Personagem <span class="badge">Identidade</span></summary>
+          <ul class="rules">
+            <li>Não use nomes ofensivos ou que fujam de nomes reais / sem coerência.</li>
+            <li>Personagens secundários são proibidos de compartilhar itens ou ter laços de parentesco com o personagem principal. Violação: banimento permanente sem direito a revogar.</li>
+            <li>Proibido possuir um personagem na <strong>Polícia</strong> e outro no <strong>Ilegal</strong> (setado).</li>
+            <li>3.1 Integrantes da unidade tática/investigativa da polícia não podem ter personagens secundários setados em facções ilegais.</li>
+            <li>3.2 Proibido possuir dois personagens <strong>setados</strong> em facções diferentes.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Metagaming -->
+      <section id="metagaming">
+        <details class="block">
+          <summary>🧠 Metagaming <span class="badge">Proibido</span></summary>
+          <p>Utilizar informações de fora do jogo para se beneficiar dentro do RP.</p>
+          <p class="ex"><em>Ex:</em> Descobrir pelo Discord que um jogador sofreu acidente e entrar para salvá-lo.</p>
+        </details>
+      </section>
+
+      <!-- Ghost -->
+      <section id="ghost">
+        <details class="block">
+          <summary>👻 Ghost <span class="badge">Streams</span></summary>
+          <p>Obter informações de lives/streams para interferir em um Roleplay.</p>
+        </details>
+      </section>
+
+      <!-- RDM -->
+      <section id="rdm">
+        <details class="block">
+          <summary>🔫 RDM (Random Deathmatch) <span class="badge">Proibido</span></summary>
+          <p>Ação de matar sem motivo plausível.</p>
+          <p class="ex"><em>Obs:</em> Se a pessoa prestar socorro, não será considerado RDM.</p>
+        </details>
+      </section>
+
+      <!-- VDM -->
+      <section id="vdm">
+        <details class="block">
+          <summary>🚗 VDM (Vehicle Deathmatch) <span class="badge">Proibido</span></summary>
+          <p>Usar veículos como arma para atropelar/matar alguém propositalmente.</p>
+          <p class="ex"><em>Obs:</em> Se você estiver correndo na rua (e não na calçada), pode não ser considerado VDM.</p>
+        </details>
+      </section>
+
+      <!-- Combat Logging -->
+      <section id="combatlog">
+        <details class="block">
+          <summary>↪️ Combat Logging <span class="badge">Proibido</span></summary>
+          <p>Abandonar uma ação para se safar de prisão ou morte.</p>
+          <p class="ex"><em>Ex:</em> Para não ser preso, durante uma abordagem, sair do jogo (F8 QUIT).</p>
+          <div class="obs">
+            <strong>Crash:</strong> volte para o servidor, saia da ação imediatamente e reporte o crash no canal específico do Discord com print do horário e data.
+          </div>
+        </details>
+      </section>
+
+      <!-- Power-RP -->
+      <section id="powerrp">
+        <details class="block">
+          <summary>💥 Power-RP <span class="badge">Forçar RP</span></summary>
+          <p>Forçar alguma interação não prevista ou adequada no RP.</p>
+          <p class="ex"><em>Ex:</em> Forçar abordagens policiais.</p>
+        </details>
+      </section>
+
+      <!-- Power Gaming -->
+      <section id="powergaming">
+        <details class="block">
+          <summary>🏎️ Power Gaming <span class="badge">Condução</span></summary>
+          <ul class="rules">
+            <li>Power Gaming é <strong>proibido</strong>, com exceção de saltos e rampas específicos.</li>
+            <li>Em capotamentos/manobras/saltos ou colisões no ar que furem o pneu, é <strong>obrigatória</strong> a parada imediata. Em perseguição, a fuga pode continuar a pé.</li>
+            <li>Apenas <strong>caminhonetes, SUVs e motos de trilha</strong> são permitidos para subir montanhas e terrenos irregulares (ex.: motos da Polícia, Sanchez, antiManchez, R1200 etc.). Veículo indevido em terreno impróprio pode gerar perda da allowlist temporária ou permanente.</li>
+            <li>É estritamente proibido usar o veículo para causar danos intencionalmente (girar, capotar, colidir). O “bate-bate” é considerado PowerGaming/VDM e será punido.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Amor à Vida -->
+      <section id="amorvida">
+        <details class="block">
+          <summary>❤️ Amor à Vida <span class="badge">Prioridade</span></summary>
+          <p>Agir como se fosse sua vida real, preservando-a como única.</p>
+          <p class="ex"><em>Ex:</em> Não reagir a um assalto quando há armas apontadas.</p>
+          <div class="obs">Se reagir e morrer, quem matou pode solicitar PD no Discord.</div>
+        </details>
+      </section>
+
+      <!-- Anti-RP -->
+      <section id="antirp">
+        <details class="block">
+          <summary>🚫 Anti-RP <span class="badge">Coerência</span></summary>
+          <p>Atitudes que vão contra a história do personagem e quebram o RP.</p>
+          <div class="obs"><strong>Obs:</strong> É proibido qualquer ato de corrupção na Polícia ou Hospital.</div>
+        </details>
+      </section>
+
+      <!-- Flaming -->
+      <section id="flaming">
+        <details class="block">
+          <summary>🔥 Flaming <span class="badge">Ofensas OOC</span></summary>
+          <p>Interação hostil/ofensiva que inflame situações fora do RP.</p>
+          <p class="ex"><em>Ex:</em> Publicar foto de alguém no Discord/cidade com o intuito de humilhar.</p>
+        </details>
+      </section>
+
+      <!-- Cop Bait -->
+      <section id="copbait">
+        <details class="block">
+          <summary>🚔 Cop Bait <span class="badge">Proibido</span></summary>
+          <ul class="rules">
+            <li>Proibido efetuar chamados para sequestrar/matar/roubar quem estiver atendendo.</li>
+            <li>Proibido atrair policiais para locais com pessoas esperando para troca de tiro.</li>
+            <li>Se houver apoio de bandidos, o apoio deve participar da ocorrência <strong>antes</strong> de “descer e quebrar”.</li>
+            <li>Atrair a polícia para a porta da favela e atirar será considerado cop bait.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Dark-RP -->
+      <section id="darkrp">
+        <details class="block">
+          <summary>🌑 Dark-RP <span class="badge">Ban Permanente</span></summary>
+          <p>É proibido interpretar papéis sombrios/indesejados (muitos são crimes). Envolve, por exemplo:</p>
+          <p class="ex"><em>Ex:</em> Assédio, LGBTQI+fobia, terrorismo, suicídio, racismo e outros.</p>
+          <div class="obs">Palavras de baixo calão <strong>não</strong> são consideradas Dark.</div>
+        </details>
+      </section>
+
+      <!-- Trash-RP -->
+      <section id="trashrp">
+        <details class="block">
+          <summary>🗑️ Trash-RP <span class="badge">Humilhação</span></summary>
+          <p>Qualquer situação que sirva para menosprezar/humilhar outro jogador. Exemplos:</p>
+          <ul class="rules">
+            <li>Realizar fezes/urinar em cima de corpo vivo/morto.</li>
+            <li>Divulgar fotos no “Instagram” humilhando a pessoa.</li>
+            <li>Comentários maldosos/pejorativos em postagens (inclusive no Discord).</li>
+            <li>“Farpar” corpo morto.</li>
+            <li>Passar o carro por cima/“varrer” corpo morto.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- PD de Personagem -->
+      <section id="pdpersonagem">
+        <details class="block">
+          <summary>🕊️ PD de Personagem <span class="badge">Regras & FAQ</span></summary>
+          <div class="callout danger">
+            <div>🚨</div>
+            <div>
+              <strong>PD de facção é obrigatório:</strong> você morre para sair da facção e deve esquecer tudo relacionado a ela e seus membros. Sair sem PD só com autorização do 01.
+            </div>
+          </div>
+          <p><strong>PD de personagem</strong> ocorre quando algo gravíssimo é feito (ex.: falta de amor à vida). Nesse caso, o personagem não pode mais ser usado.</p>
+          <div class="obs"><strong>Obs:</strong> Criar novo personagem lembrando da vida passada implica banimento indeterminado.</div>
+
+          <details class="block" style="margin-top:10px">
+            <summary>❓ Perguntas Frequentes (PD)</summary>
+            <ul class="rules">
+              <li><strong>Posso dar motivos para meus sequestradores me matarem?</strong><br>R: Não. Convença-os de que você merece viver.</li>
+              <li><strong>Posso trocar tiro contra rival em clara maioria armada?</strong><br>R: Não, se a maioria numérica armada for nítida.</li>
+              <li><strong>Posso usar rádio/celular diante dos sequestradores sem autorização?</strong><br>R: Não. Valorize sua vida.</li>
+              <li><strong>Qualquer situação não citada está permitida?</strong><br>R: Não. Os exemplos só deixam clara a linha de raciocínio.</li>
+              <li><strong>Fiz anti-amor à vida e fiquei vivo. O que acontece?</strong><br>R: Segue o jogo; se morresse, poderia haver PD autorizado pela STAFF.</li>
+              <li><strong>Sequestrado desrespeitou com arma na cara. Posso solicitar PD?</strong><br>R: Sim. Solicite à STAFF; será analisado.</li>
+              <li><strong>Bandido perdeu a fuga, 5 policiais apontando e ele atirou. É PD?</strong><br>R: Se morrer, sim (toma PD). Se sobreviver, segue o jogo.</li>
+              <li><strong>Podem “cobrar” a morte de quem tomou PD?</strong><br>R: Não. PD é punição administrativa; não gere RP de cobrança.</li>
+              <li><strong>Sequestradores mandaram fazer algo no celular e vigiam. Preciso obedecer?</strong><br>R: Sim. Se fizer o contrário e houver denúncia/constatação, PD pode ser autorizado.</li>
+            </ul>
+          </details>
+        </details>
+      </section>
+
+      <!-- Aceite -->
+      <section id="aceite">
+        <details class="block">
+          <summary>✔ Aceite <span class="badge">Concordância</span></summary>
+          <p>Ao permanecer na cidade <strong>L36</strong>, você confirma que leu e concorda com todas as regras.</p>
+          <button class="btn primary" onclick="alert('Aqui você pode integrar com sua API para registrar o aceite do jogador.')">Confirmar aceite</button>
+        </details>
+      </section>
+
+      <div class="footer">
+        <div class="meta">© <span id="year"></span> L36 — Todos os direitos reservados.</div>
+        <div class="meta">Discord: <a href="https://discord.gg/SEULINKAQUI" target="_blank">discord.gg/SEULINKAQUI</a></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Datas
+    (function(){
+      const now=new Date();
+      document.getElementById('year').textContent=now.getFullYear();
+      const fmt=new Intl.DateTimeFormat('pt-BR',{dateStyle:'medium'});
+      document.getElementById('lastUpdate').textContent=fmt.format(now);
+    })();
+
+    // Tema / PDF / Acordeões
+    document.getElementById('themeBtn').onclick=()=>{
+      const isLight=document.documentElement.dataset.theme==='light';
+      document.documentElement.dataset.theme=isLight?'dark':'light';
+      localStorage.setItem('theme',isLight?'dark':'light');
+    };
+    document.getElementById('printBtn').onclick=()=>window.print();
+    document.getElementById('expandBtn').onclick=()=>{
+      const blocks=[...document.querySelectorAll('details.block')];
+      const allOpen=blocks.every(b=>b.open);
+      blocks.forEach(b=>b.open=!allOpen);
+    };
+
+    // Busca com highlight simples
+    const input=document.getElementById('searchBox');
+    const clearBtn=document.getElementById('clearSearch');
+    const sections=[...document.querySelectorAll('section')];
+    function norm(s){return s.normalize('NFD').replace(/\\p{Diacritic}/gu,'').toLowerCase()}
+    function filter(){
+      const q=norm(input.value.trim()); let any=false;
+      sections.forEach(sec=>{
+        const list=sec.querySelector('ul.rules');
+        if(!list) return;
+        let hits=0;
+        list.querySelectorAll('li').forEach(li=>{
+          const m=!q || norm(li.textContent).includes(q);
+          li.style.display=m?'':'none'; if(m) hits++;
+          li.innerHTML=li.textContent; // limpa highlight
+          if(q && m){
+            const raw=li.textContent, idx=norm(raw).indexOf(q);
+            if(idx>-1){ li.innerHTML = raw.slice(0,idx)+'<mark>'+raw.slice(idx,idx+q.length)+'</mark>'+raw.slice(idx+q.length); }
+          }
+        });
+        const details=sec.querySelector('details.block');
+        if(details){ details.style.display=hits?'':'none'; if(hits) any=true; }
+      });
+      return any;
+    }
+    input.addEventListener('input',filter);
+    clearBtn.addEventListener('click',()=>{input.value='';filter();input.focus();});
+
+    // TOC ativo
+    const tocLinks=[...document.querySelectorAll('.toc a')];
+    const anchors=tocLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const id='#'+e.target.id;
+          tocLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
+          history.replaceState(null,'',id);
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px',threshold:.01});
+    anchors.forEach(el=>obs.observe(el));
+
+    // Remoção automática de expressões proibidas
+    (function sanitize(){
+      const banned=[/lest\\s*group/gi,/lado\\s*leste/gi];
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+      const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n=>{ let t=n.nodeValue; banned.forEach(rx=>t=t.replace(rx,'')); if(t!==n.nodeValue){ n.nodeValue=t.replace(/\\s{2,}/g,' ').trim(); }});
+    })();
+  </script>
+</body>
+</html>
